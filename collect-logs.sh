@@ -74,9 +74,10 @@ for f in /etc/udev/rules.d/*streamdeck* /etc/udev/rules.d/*sunshine*; do
     sudo cp "$f" "$LOG_DIR/udev-$(basename "$f")" 2>/dev/null || true
 done
 
-# xrandr output
-log_info "Collecting xrandr output..."
-if check_xorg_display "$STREAM_DISPLAY"; then
+# xrandr output (Xorg backend; install.conf from before STREAM_BACKEND existed means xorg)
+if [[ "${STREAM_BACKEND:-xorg}" == sway ]]; then
+    log_info "sway backend: skipping xrandr on $STREAM_DISPLAY"
+elif log_info "Collecting xrandr output..."; check_xorg_display "$STREAM_DISPLAY"; then
     DISPLAY="$STREAM_DISPLAY" xrandr --verbose > "$LOG_DIR/xrandr-verbose.txt" 2>&1 || true
     DISPLAY="$STREAM_DISPLAY" xrandr --query > "$LOG_DIR/xrandr-query.txt" 2>&1 || true
 else

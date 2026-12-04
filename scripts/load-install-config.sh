@@ -1,5 +1,5 @@
 #!/bin/bash
-# Load install configuration: STREAM_USER, BUDDY_USER, STREAM_DISPLAY, STREAM_GROUP.
+# Load install configuration: STREAM_USER, BUDDY_USER, STREAM_DISPLAY, STREAM_BACKEND, STREAM_GROUP.
 # Source this from scripts that need these values. Order: config file (if readable) -> env -> defaults.
 # Install writes /etc/streamdeck/install.conf (mode 644) so non-root scripts can read it.
 
